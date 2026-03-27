@@ -18,7 +18,7 @@ namespace TaskManagementSystem.Infrastructure.Services
             new Claim(ClaimTypes.Role, user.Role),
             new Claim("UserId", user.Id.ToString())
             };
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("YourSecretKeyHere"));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("this_is_my_super_secret_key_123456789"));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var token = new System.IdentityModel.Tokens.Jwt.JwtSecurityToken(
                 issuer: "yourdomain.com",
