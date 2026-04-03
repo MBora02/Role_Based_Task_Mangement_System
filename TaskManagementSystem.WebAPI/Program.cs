@@ -26,12 +26,12 @@ builder.Services.AddAuthentication("Bearer")
             ValidateAudience = true,
             ValidateIssuerSigningKey = true,
 
-            ValidIssuer = "app",
-            ValidAudience = "app",
+            ValidIssuer = "yourdomain.com",
+            ValidAudience = "yourdomain.com",
 
             IssuerSigningKey =
                 new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes("supersecretkey123"))
+                    Encoding.UTF8.GetBytes("this_is_my_super_secret_key_123456789"))
         };
     });
 
