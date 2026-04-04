@@ -51,6 +51,8 @@ namespace TaskManagementSystem.Infrastructure.Migrations
 
                     b.HasIndex("AssignedUserId");
 
+                    b.HasIndex("CreatedById");
+
                     b.ToTable("Tasks");
                 });
 
@@ -82,17 +84,27 @@ namespace TaskManagementSystem.Infrastructure.Migrations
             modelBuilder.Entity("TaskManagementSystem.Core.Entities.TaskItem", b =>
                 {
                     b.HasOne("TaskManagementSystem.Core.Entities.User", "AssignedUser")
-                        .WithMany("Tasks")
+                        .WithMany("AssignedTasks")
                         .HasForeignKey("AssignedUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TaskManagementSystem.Core.Entities.User", "CreatedBy")
+                        .WithMany("CreatedTasks")
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("AssignedUser");
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("TaskManagementSystem.Core.Entities.User", b =>
                 {
-                    b.Navigation("Tasks");
+                    b.Navigation("AssignedTasks");
+
+                    b.Navigation("CreatedTasks");
                 });
 #pragma warning restore 612, 618
         }

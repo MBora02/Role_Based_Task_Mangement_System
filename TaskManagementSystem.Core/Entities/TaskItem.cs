@@ -16,5 +16,6 @@ namespace TaskManagementSystem.Core.Entities
         public User AssignedUser { get; set; }
 
         public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
     }
 }

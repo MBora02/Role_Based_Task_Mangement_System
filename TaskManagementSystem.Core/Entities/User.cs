@@ -11,6 +11,7 @@ namespace TaskManagementSystem.Core.Entities
         public string Password { get; set; }
 
         public string Role { get; set; }
-        public ICollection<TaskItem> Tasks { get; set; }
+        public ICollection<TaskItem> AssignedTasks { get; set; }
+        public ICollection<TaskItem> CreatedTasks { get; set; }
     }
 }
