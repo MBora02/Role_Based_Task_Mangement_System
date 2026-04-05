@@ -38,6 +38,7 @@ builder.Services.AddAuthentication("Bearer")
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
