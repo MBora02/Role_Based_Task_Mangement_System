@@ -39,6 +39,32 @@ namespace TaskManagementSystem.Infrastructure.Services
             return task;
         }
 
+        public void DeleteTask(int taskId, int userId, string role)
+        {
+            var task = _context.Tasks.FirstOrDefault(t => t.Id == taskId);
+
+            if (task == null)
+                throw new Exception("Task not found");
+
+            if (role == "Admin")
+            {
+                _context.Tasks.Remove(task);
+            }
+            else if (role == "Manager")
+            {
+                if (task.CreatedById != userId)
+                    throw new Exception("You can only delete your own tasks");
+
+                _context.Tasks.Remove(task);
+            }
+            else if (role == "Worker")
+            {
+                throw new Exception("You are not allowed to delete tasks");
+            }
+
+            _context.SaveChanges();
+        }
+
         public List<TaskItem> GetTasks(int userId, string role)
         {
             if (role == "Admin")

@@ -50,5 +50,16 @@ namespace TaskManagementSystem.WebAPI.Controllers
 
             return Ok("Task updated");
         }
+
+        [HttpDelete("{id}")]
+        public IActionResult DeleteTask(int id)
+        {
+            var userId = int.Parse(User.FindFirst("UserId").Value);
+            var role = User.FindFirst(ClaimTypes.Role).Value;
+
+            _taskService.DeleteTask(id, userId, role);
+
+            return Ok("Task deleted");
+        }
     }
 }

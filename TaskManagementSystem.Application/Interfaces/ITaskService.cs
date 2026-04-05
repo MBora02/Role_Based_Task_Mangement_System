@@ -11,5 +11,6 @@ namespace TaskManagementSystem.Application.Interfaces
         TaskItem CreateTask(CreateTaskDto dto, int createdById, string role);
         List<TaskItem> GetTasks(int userId, string role);
         void UpdateTask(int taskId, UpdateTaskDto dto, int userId, string role);
+        void DeleteTask(int taskId, int userId, string role);
     }
 }
